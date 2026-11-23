@@ -54,6 +54,15 @@ android {
 
     buildTypes {
         release {
+            // Flutter also enables R8 for release. Name the rules file here so
+            // the Gson keep rules are on the release shrinker even if that
+            // default changes.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             // Uses android/key.properties when present. Without it, local test
             // builds stay on the debug key and are not acceptable to Play.
             signingConfig = if (hasReleaseKeystore) {

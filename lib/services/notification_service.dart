@@ -23,6 +23,10 @@ class NotificationService {
         channelDescription: morning
             ? 'تذكير إذا لم تُقرأ أذكار الصباح'
             : 'تذكير إذا لم تُقرأ أذكار المساء',
+        // The alarm payload must name the icon. A minified release receiver
+        // that finds an empty icon and no saved default unboxes a null
+        // resource id and drops the reminder.
+        icon: '@mipmap/ic_launcher',
         importance: Importance.high,
         priority: Priority.high,
       ),
