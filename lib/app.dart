@@ -8,6 +8,7 @@ import 'screens/shell_screen.dart';
 import 'services/store_update.dart';
 import 'state/app_controller.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_banner.dart';
 
 class ZikrApp extends StatelessWidget {
   const ZikrApp({
@@ -43,7 +44,7 @@ class ZikrApp extends StatelessWidget {
           builder: (context, child) {
             return Directionality(
               textDirection: TextDirection.rtl,
-              child: child ?? const SizedBox.shrink(),
+              child: AppBannerHost(child: child ?? const SizedBox.shrink()),
             );
           },
           home: _LaunchHost(controller: controller, enableTicker: enableTicker),

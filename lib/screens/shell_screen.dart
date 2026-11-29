@@ -83,11 +83,7 @@ class _ShellScreenState extends State<ShellScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      HomeScreen(
-        controller: widget.controller,
-        onOpen: _open,
-        showAd: _index == 0,
-      ),
+      HomeScreen(controller: widget.controller, onOpen: _open),
       DashboardScreen(controller: widget.controller, onOpen: _open),
       SettingsScreen(controller: widget.controller),
     ];

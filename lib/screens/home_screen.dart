@@ -6,20 +6,13 @@ import '../models/azkar.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/pattern_painter.dart';
-import '../widgets/placed_ad.dart';
 import 'sebha_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({
-    super.key,
-    required this.controller,
-    required this.onOpen,
-    this.showAd = true,
-  });
+  const HomeScreen({super.key, required this.controller, required this.onOpen});
 
   final AppController controller;
   final void Function(String categoryId) onOpen;
-  final bool showAd;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -155,10 +148,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
         if (query.isEmpty) ...[
           ..._groups(library, controller, width),
-          if (widget.showAd)
-            const SliverToBoxAdapter(
-              child: PlacedAd(margin: EdgeInsets.fromLTRB(16, 28, 16, 8)),
-            ),
         ] else
           ..._results(library, query),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
