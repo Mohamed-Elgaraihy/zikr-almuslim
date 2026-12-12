@@ -7,15 +7,18 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../ads/ad_unit.dart';
 import '../ads/ads_bootstrap.dart';
 
-/// Height, in dp, of an anchored adaptive banner for [width].
+/// Height, in dp, of a standard anchored adaptive banner for [width].
 ///
 /// Reserved before the creative arrives so the page does not jump when the
-/// ad fills.
+/// ad fills. Standard anchored adaptive banners are 50-60dp tall on phones
+/// (about 15% of the width, never below 50dp) and up to 90dp on wide
+/// screens, so the estimate stays within 50-60dp up to 600dp wide.
 int anchoredBannerHeight(int width) {
   if (width <= 0) return 50;
-  final height = (width / 6.4).round();
+  final maxHeight = width < 600 ? 60 : 90;
+  final height = (width * 0.15).round();
   if (height < 50) return 50;
-  if (height > 90) return 90;
+  if (height > maxHeight) return maxHeight;
   return height;
 }
 
@@ -74,11 +77,14 @@ class _AppBannerHostState extends State<AppBannerHost> {
       setState(() => _failed = true);
       return;
     }
-    final adaptive =
-        await AdSize.getLargeAnchoredAdaptiveBannerAdSizeWithOrientation(
-          orientation,
-          width,
-        );
+    // Standard anchored adaptive banner (50-60dp on phones). The large
+    // variant reserves a taller slot (up to about 90-100dp or more), and a normal creative is then drawn
+    // centered in that taller slot, leaving blank bands above and below it.
+    // ignore: deprecated_member_use
+    final adaptive = await AdSize.getAnchoredAdaptiveBannerAdSize(
+      orientation,
+      width,
+    );
     if (!mounted || request != _request) return;
     final size =
         adaptive ?? AdSize(width: width, height: anchoredBannerHeight(width));
